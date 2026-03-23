@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEx Adriatic | Servier Heroji</title>
+    <style>
+        :root {
+            --servier-blue: #24226a; 
+            --servier-coral: #f95d42; 
+            --white: #ffffff;
+            --bg-light: #f8f9fa;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            background-color: var(--bg-light); 
+            margin: 0; 
+            color: var(--servier-blue); 
+            line-height: 1.6;
+        }
+        
+        header { 
+            background: var(--servier-blue); 
+            color: var(--white); 
+            padding: 60px 20px; 
+            text-align: center; 
+            border-bottom: 8px solid var(--servier-coral); 
+        }
+        header h1 { margin: 0; font-size: 3em; letter-spacing: 1px; font-weight: 800; }
+        header p { opacity: 0.9; font-style: italic; font-size: 1.2em; margin-top: 10px; color: var(--white); }
+
+        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+
+        .section-title { 
+            color: var(--servier-blue); 
+            border-left: 6px solid var(--servier-coral); 
+            padding-left: 15px; 
+            margin-bottom: 30px;
+            font-size: 2em;
+            font-weight: 700;
+        }
+
+        .archive-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+            gap: 30px; 
+            margin-bottom: 70px; 
+        }
+
+        .hero-card { 
+            background: var(--white); 
+            border-radius: 24px; 
+            overflow: hidden; 
+            box-shadow: 0 10px 30px rgba(36, 34, 106, 0.08); 
+            border: 1px solid rgba(36, 34, 106, 0.05);
+            transition: all 0.3s ease;
+        }
+        .hero-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(36, 34, 106, 0.15); }
+
+        .hero-image-container { text-align: center; padding-top: 35px; }
+        .hero-image { 
+            width: 150px; 
+            height: 150px; 
+            border-radius: 50%; 
+            border: 4px solid var(--servier-coral); 
+            object-fit: cover; 
+        }
+        
+        .hero-content { padding: 30px; text-align: center; }
+        .hero-badge { 
+            background: var(--servier-coral); 
+            color: var(--white); 
+            padding: 8px 20px; 
+            border-radius: 50px; 
+            font-size: 0.8em; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+        }
+        .hero-content h3 { margin: 20px 0 10px 0; color: var(--servier-blue); font-size: 1.5em; }
+        .hero-desc { font-size: 1em; color: #444; font-style: italic; line-height: 1.7; }
+
+        .mad-libs-container {
+            background: var(--servier-blue);
+            color: var(--white);
+            padding: 60px 50px; 
+            border-radius: 30px;
+            line-height: 2.5;
+            font-size: 1.5em;
+            box-shadow: 0 20px 50px rgba(36, 34, 106, 0.3);
+            margin-bottom: 60px;
+            border-right: 12px solid var(--servier-coral);
+            box-sizing: border-box;
+        }
+        .mad-libs-container h2 {
+            margin-bottom: 40px;
+            font-size: 1.8em;
+            color: var(--white);
+            border-bottom: 4px solid var(--servier-coral);
+            display: inline-block;
+            padding-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .input-blank {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-bottom: 3px dashed var(--servier-coral);
+            color: var(--white);
+            font-family: inherit;
+            font-size: 0.95em;
+            font-weight: 600;
+            padding: 0 10px;
+            outline: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .input-blank:focus { background: rgba(255, 255, 255, 0.2); border-bottom-style: solid; }
+        
+        /* Rešavanje vidljivosti teksta u dropdown meniju */
+        select.input-blank { 
+            appearance: none; 
+            color: var(--white); 
+            background-color: transparent; 
+        }
+        select.input-blank option { 
+            background-color: var(--white); 
+            color: var(--servier-blue); /* Tekst opcija je sada taman i vidljiv */
+        }
+
+        .textarea-blank {
+            display: block;
+            width: 90%; /* Smanjeno sa 100% radi udaljavanja od ivica */
+            max-width: 90%; 
+            margin: 35px auto 10px 0; /* auto margina desno udaljava polje od ivice */
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            color: var(--white);
+            padding: 20px;
+            font-size: 0.8em;
+            font-family: inherit;
+            resize: none;
+            box-sizing: border-box;
+        }
+        .textarea-blank:focus { border-color: var(--servier-coral); outline: none; background: rgba(255, 255, 255, 0.08); }
+
+        .submit-hero {
+            margin-top: 40px;
+            background: var(--servier-coral);
+            color: var(--white);
+            border: none;
+            padding: 20px 60px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.8em;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+        .submit-hero:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(249, 93, 66, 0.4); }
+
+        #success-msg { 
+            display: none; 
+            background: #27ae60; 
+            color: var(--white); 
+            padding: 25px; 
+            border-radius: 20px; 
+            margin-top: 30px; 
+            text-align: center; 
+            font-weight: 600;
+            max-width: 90%;
+        }
+
+        footer { text-align: center; padding: 60px; color: var(--servier-blue); opacity: 0.6; font-size: 0.9em; }
+
+        @media (max-width: 768px) {
+            .mad-libs-container { font-size: 1.2em; padding: 30px 20px; line-height: 2; }
+            .input-blank { width: 100% !important; margin: 10px 0; }
+            .textarea-blank { max-width: 100%; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>SERVIER HEROJI</h1>
+    <p>"Slavimo snagu volje koja inspiriše ceo #TeamServier"</p>
+</header>
+
+<div class="container">
+    
+    <h2 class="section-title">Živa arhiva uspeha</h2>
+    
+    <div class="archive-grid">
+        <div class="hero-card">
+            <div class="hero-image-container">
+                <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?q=80&w=400" alt="Heroj" class="hero-image">
+            </div>
+            <div class="hero-content">
+                <span class="hero-badge">#COURAGE</span>
+                <h3>Marko Marković</h3>
+                <p class="hero-desc">
+                    "Hrabrost nije samo prvi korak, već snaga da se ne odustane do cilja. Pomeranje granica na stazi od 21km reflektuje našu svakodnevnu posvećenost pacijentima. Slavimo snagu volje koja inspiriše ceo #TeamServier."
+                </p>
+            </div>
+        </div>
+
+        <div class="hero-card" style="opacity: 0.5; border: 3px dashed #ccc; background: none;">
+            <div class="hero-content" style="padding: 100px 20px;">
+                <p style="color: var(--servier-blue); font-weight: 700;">Vaš Heroj meseca</p>
+                <small>Nominacije su otvorene ispod</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="mad-libs-container">
+        <h2>Nominuj svog heroja</h2>
+        <form id="heroForm">
+            Moj <strong>BEx heroj</strong> meseca je 
+            <input type="text" class="input-blank" id="heroName" placeholder="Ime i prezime" required style="width: 250px;"> 
+            iz 
+            <select class="input-blank" id="region" required>
+                <option value="" disabled selected style="color: #999;">odaberi region</option>
+                <option value="Srbija">Srbija</option>
+                <option value="Hrvatska">Hrvatska</option>
+                <option value="Slovenija">Slovenija</option>
+                <option value="Bosna i Hercegovina">Bosna i Hercegovina</option>
+                <option value="Crna Gora">Crna Gora</option>
+                <option value="Severna Makedonija">Severna Makedonija</option>
+            </select>
+            regiona. Ovaj heroj je najviše pokazao osobinu 
+            <select class="input-blank" id="trait" required>
+                <option value="" disabled selected style="color: #999;">odaberi vrednost</option>
+                <option value="Courage">Hrabrost (#Courage)</option>
+                <option value="Simplicity">Jednostavnost (#Simplicity)</option>
+                <option value="HumanCentric">Fokus na ljude (#HumanCentric)</option>
+                <option value="Accountability">Odgovornost (#Accountability)</option>
+            </select> 
+            iz razloga što:
+            
+            <textarea class="textarea-blank" id="heroStory" rows="4" placeholder="Opiši podvig ili uspeh koji nas je inspirisao..." required></textarea>
+            
+            <button type="submit" class="submit-hero">Predloži svog heroja ✦</button>
+        </form>
+        
+        <div id="success-msg">
+            ✦ Uspešno poslato! Vaša nominacija direktno doprinosi kulturi uspeha Adriatic tima.
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    &copy; 2025 BEx Adriatic | Servier. <br>
+    <small>Fokus na čoveka. Posvećenost progresu.</small>
+</footer>
+
+<script>
+    document.getElementById('heroForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        document.getElementById('heroForm').style.opacity = '0.2';
+        document.getElementById('heroForm').style.pointerEvents = 'none';
+        document.getElementById('success-msg').style.display = 'block';
+    });
+</script>
+
+</body>
+</html>
